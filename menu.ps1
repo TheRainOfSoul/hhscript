@@ -70,7 +70,7 @@ $Programs = @(
     # --- CCTV (в winget нет — открывается официальная страница загрузки) ---
     @{ Group = 'CCTV'; Name = 'Dahua ConfigTool'; Download = 'https://files.dg-solutions.am/HHScript/General_ConfigTool_ChnEng_V5.001.0000006.2.R.20250922.exe'; File = 'General_ConfigTool_ChnEng_V5.001.0000006.2.R.20250922.exe' }
     @{ Name = 'Dahua ConfigTool (портативный)'; Download = 'https://files.dg-solutions.am/HHScript/ConfigTool.exe'; File = 'ConfigTool.exe' }
-    @{ Name = 'Dahua SmartPSS Lite';  Download = 'https://files.dg-solutions.am/HHScript/General_SmartPSSLite_V1.006.0000000.1.R.260305.exe'; File = 'General_SmartPSSLite_V1.006.0000000.1.R.260305.exe' }
+    @{ Name = 'Dahua SmartPSS Lite';  Download = 'https://files.dg-solutions.am/HHScript/General_SmartPSSLite_MultiLang_Win64-Install_IS_V1.006.0000000.1.R.260305.exe'; File = 'General_SmartPSSLite_MultiLang_Win64-Install_IS_V1.006.0000000.1.R.260305.exe' }
     @{ Name = 'SADP (Hikvision)';     Download = 'https://files.dg-solutions.am/HHScript/SADP.exe'; File = 'SADP.exe' }
     @{ Name = 'HiTools Delivery (Hikvision)'; Download = 'https://files.dg-solutions.am/HHScript/HiToolsDeliverySetup_EN.exe'; File = 'HiToolsDeliverySetup_EN.exe' }
     @{ Name = 'iVMS-4200 (Hikvision)'; Download = 'https://files.dg-solutions.am/HHScript/iVMS-4200V3.14.1.3_E.exe'; File = 'iVMS-4200V3.14.1.3_E.exe' }
