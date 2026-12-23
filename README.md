@@ -24,7 +24,7 @@ irm https://raw.githubusercontent.com/TheRainOfSoul/hhscript/main/menu.ps1 | iex
 CLI-помощник `linux.sh`:
 
 ```bash
-curl lin.hhtdom.ru | bash
+curl -fsSL lin.hhtdom.ru | bash
 ```
 
 Напрямую через GitHub:
@@ -92,7 +92,7 @@ curl -fsSL https://raw.githubusercontent.com/TheRainOfSoul/hhscript/main/linux.s
 нельзя, поэтому это отдельный скрипт):
 
 ```bash
-curl mac.hhtdom.ru | bash
+curl -fsSL mac.hhtdom.ru | bash
 ```
 
 Напрямую через GitHub:

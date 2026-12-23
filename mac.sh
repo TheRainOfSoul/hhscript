@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # HH Toolbox — macOS (полевой набор техника)
-# Запуск:  curl mac.hhtdom.ru | bash
+# Запуск:  curl -fsSL mac.hhtdom.ru | bash
 # UI: нативные окна macOS через osascript (AppleScript). Навигация и ввод — в
 # окошках; вывод команд (сканы, ffprobe) идёт в Терминал. Без окон (SSH) —
 # текстовый режим. Пишем под bash 3.2: /bin/bash в macOS древний.
@@ -13,7 +13,7 @@ log() { printf '%s  %s\n' "$(date '+%F %T')" "$*" >>"$LOG" 2>/dev/null || true; 
 
 # --- только bash и только macOS -------------------------------------------
 if [ -z "${BASH_VERSION:-}" ]; then
-  echo "Запусти через bash:  curl mac.hhtdom.ru | bash" >&2
+  echo "Запусти через bash:  curl -fsSL mac.hhtdom.ru | bash" >&2
   exit 1
 fi
 if [ "$(uname)" != "Darwin" ]; then

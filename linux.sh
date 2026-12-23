@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # HH Toolbox - Linux CLI (Debian/Ubuntu)
-# Run:  curl lin.hhtdom.ru | bash
+# Run:  curl -fsSL lin.hhtdom.ru | bash
 # UI: gum (pretty, downloaded if missing) -> plain bash.
 # All input from /dev/tty, because with "curl | bash" stdin is the script itself.
 
@@ -12,7 +12,7 @@ log() { printf '%s  %s\n' "$(date '+%F %T')" "$*" >>"$LOG" 2>/dev/null || true; 
 
 # --- guard against sh and non-interactive runs ----------------------------
 if [ -z "${BASH_VERSION:-}" ]; then
-  echo "Run it with bash:  curl lin.hhtdom.ru | bash" >&2
+  echo "Run it with bash:  curl -fsSL lin.hhtdom.ru | bash" >&2
   exit 1
 fi
 
