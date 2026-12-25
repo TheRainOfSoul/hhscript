@@ -1227,7 +1227,7 @@ nw_firewall() {
         $SUDO ufw status numbered >/dev/tty 2>&1
         n=$(ui_input "Rule number to delete" "")
         case "$n" in ''|*[!0-9]*) ui_msg "The number must be numeric."; pause; continue ;; esac
-        cur=$($SUDO ufw status numbered 2>/dev/null | awk -v n="[$n]" '$1==n')
+        cur=$($SUDO ufw status numbered 2>/dev/null | grep -E "^\[[[:space:]]*${n}\]")
         [ -n "$cur" ] || { ui_msg "No rule with number $n."; pause; continue; }
         ui_msg "Rule: $cur"
         if printf '%s' "$cur" | grep -qE "(^|[^0-9])${sshp}(/|[[:space:]])|OpenSSH|(^|[[:space:]])SSH"; then
