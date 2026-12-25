@@ -190,7 +190,7 @@ ui_checklist() {
         [ "${labels[$j]}" = "$l" ] && { printf '%s\n' "${tags[$j]}"; break; }
       done
     done <<< "$sel"
-    return
+    return 0
   fi
   # plain: toggle by numbers
   local n=${#pairs[@]} state=() line tok lo hi
@@ -225,6 +225,7 @@ ui_checklist() {
     esac
   done
   for ((i=0;i<n;i++)); do [ "${state[i]}" = 1 ] && printf '%s\n' "${pairs[i]%%|*}"; done
+  return 0   # without it the status is that of the last [ ... ] test: callers use "|| return"
 }
 
 pause() {
