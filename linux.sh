@@ -7,6 +7,10 @@
 VERSION="1.0"
 LOG="${HOME:-/root}/.hhtoolbox.log"
 
+# Debian keeps /usr/sbin out of a regular user's PATH, so "command -v ufw/sysctl/
+# netplan/blkid" fails even when they exist. Add them: we call such tools via sudo.
+PATH="$PATH:/usr/sbin:/sbin"
+
 # action log (audit on the client's server): time + message in ~/.hhtoolbox.log
 log() { printf '%s  %s\n' "$(date '+%F %T')" "$*" >>"$LOG" 2>/dev/null || true; }
 
