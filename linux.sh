@@ -80,6 +80,17 @@ ensure_pkg() {
   $SUDO apt-get update -qq && $SUDO apt-get install -y "$p"
 }
 
+# write root's crontab from stdin; 1 (and a clear message) if it did not happen
+crontab_write() {
+  command -v crontab >/dev/null 2>&1 || ensure_pkg cron </dev/null >/dev/tty 2>&1 || true
+  if ! command -v crontab >/dev/null 2>&1; then
+    cat >/dev/null   # drain the pipe so the writer does not die on SIGPIPE
+    { ui_msg "The cron package is missing and could not be installed - nothing was scheduled."; } >/dev/tty
+    return 1
+  fi
+  $SUDO crontab - || { { ui_msg "Could not write root's crontab - nothing was scheduled."; } >/dev/tty; return 1; }
+}
+
 # current subnet in CIDR form (e.g. 192.168.1.50/24) - default for scans
 default_cidr() {
   local dev
@@ -1055,7 +1066,7 @@ usr_backup() {
   $SUDO mkdir -p "$dst"
   mark="# HH-backup ${src}"
   cronline="${sched} rsync -a --delete '${src}' '${dst}' ${mark}"
-  { $SUDO crontab -l 2>/dev/null | grep -vF "$mark"; printf '%s\n' "$cronline"; } | $SUDO crontab -
+  { $SUDO crontab -l 2>/dev/null | grep -vF "$mark"; printf '%s\n' "$cronline"; } | crontab_write || { pause; return; }
   ui_msg "Backup configured: $src -> $dst ($freq)." "The job is written to root's crontab."
   pause
 }
@@ -1394,7 +1405,7 @@ mt_cron() {
           *) continue ;;
         esac
         [ -n "$line" ] || continue
-        { $SUDO crontab -l 2>/dev/null; printf '%s %s\n' "$line" "$cmd"; } | $SUDO crontab -
+        { $SUDO crontab -l 2>/dev/null; printf '%s %s\n' "$line" "$cmd"; } | crontab_write || { pause; continue; }
         ui_msg "Added to root's crontab:" "$line $cmd"
         pause ;;
       "Delete task"*)
@@ -1407,7 +1418,7 @@ mt_cron() {
         [ -n "$cmd" ] || { ui_msg "No task #$n."; pause; continue; }
         ui_msg "Deleting: $cmd"
         ui_yesno "Sure?" || continue
-        $SUDO crontab -l 2>/dev/null | grep -vxF "$cmd" | $SUDO crontab -
+        $SUDO crontab -l 2>/dev/null | grep -vxF "$cmd" | crontab_write || { pause; continue; }
         ui_msg "Deleted."
         pause ;;
       *) return ;;
