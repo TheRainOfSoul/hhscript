@@ -891,7 +891,7 @@ wg_setup_server() {
   ensure_pkg wireguard || { pause; return; }
   ensure_pkg iptables >/dev/null 2>&1 || true
   ensure_pkg qrencode >/dev/null 2>&1 || true
-  if [ -f "$WG_CONF" ]; then
+  if $SUDO test -f "$WG_CONF"; then
     ui_yesno "Server wg0 is already configured. Reconfigure from scratch (wipes clients)?" || return
     $SUDO systemctl stop wg-quick@wg0 2>/dev/null
   fi
@@ -923,7 +923,7 @@ CONF
 }
 
 wg_add_client() {
-  [ -f "$WG_CONF" ] || { ui_msg "Set up the server first."; pause; return; }
+  $SUDO test -f "$WG_CONF" || { ui_msg "Set up the server first."; pause; return; }
   local name; name=$(ui_input "Client name (Latin letters)" "client1"); [ -n "$name" ] || return
   local spriv spub endpoint n ip ckey cpub psk out ccfg
   spriv=$($SUDO grep -m1 '^PrivateKey' "$WG_CONF" | awk '{print $3}')
